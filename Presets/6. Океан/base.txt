@@ -1,0 +1,13 @@
+﻿dot=1
+dotSize=4
+dotColor=#C4DFE6
+outline=1
+gun=1
+gunSize=4
+gunColor=#C4DFE6
+circleStyle=0
+circleThick=2
+circleColor=#69ACB3
+reloadColor=#095A5F
+textColor=#C4DFE6
+crossColor=#C4DFE6

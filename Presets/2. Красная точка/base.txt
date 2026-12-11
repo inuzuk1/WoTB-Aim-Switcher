@@ -1,0 +1,13 @@
+﻿dot=1
+dotSize=4
+dotColor=#FF2020
+outline=0
+gun=1
+gunSize=4
+gunColor=#FF2020
+circleStyle=0
+circleThick=2
+circleColor=#28FF28
+reloadColor=#FF2323
+textColor=#FFFFFF
+crossColor=#FF2020

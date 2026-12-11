@@ -1,0 +1,14 @@
+﻿dot=1
+dotSize=4
+dotColor=#FFFFFF
+outline=1
+gun=1
+gunSize=4
+gunColor=#FFFFFF
+circleStyle=0
+circleThick=2
+circleColor=#ADADAD
+reloadColor=#111111
+textColor=#FFFFFF
+crossColor=#FFFFFF
+shellColor=#A6A6A6

@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: cmd
+        run: call source\build.bat
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "WoTB_Aim_Switcher_$env:GITHUB_REF_NAME"
+          New-Item -ItemType Directory -Force "dist/$name/Presets" | Out-Null
+          Copy-Item AimSwitcher.exe "dist/$name/"
+          Copy-Item logo "dist/$name/" -Recurse
+          # Only the built-in sets, and only their settings and previews: no game files.
+          foreach ($preset in Get-ChildItem Presets -Directory) {
+            $base = Join-Path $preset.FullName "base.txt"
+            if (-not (Test-Path -LiteralPath $base)) { continue }
+            $target = New-Item -ItemType Directory -Force (Join-Path "dist/$name/Presets" $preset.Name)
+            Copy-Item -LiteralPath $base, (Join-Path $preset.FullName "preview.png") -Destination $target.FullName
+          }
+          if (Get-ChildItem dist -Recurse -Filter *.dvpl) { throw "Game files found in the package" }
+          Compress-Archive -Path "dist/$name/*" -DestinationPath "$name.zip"
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
+          @(
+            "Скачай ``$name.zip``, распакуй и запусти ``AimSwitcher.exe``."
+            "Download ``$name.zip``, unpack it and run ``AimSwitcher.exe``."
+            ""
+            "SHA-256:"
+            "``````"
+            "$hash  $name.zip"
+            "``````"
+          ) | Set-Content notes.md -Encoding utf8
+          "ZIP=$name.zip" | Out-File $env:GITHUB_ENV -Append
+
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME $env:ZIP --title $env:GITHUB_REF_NAME --notes-file notes.md --verify-tag

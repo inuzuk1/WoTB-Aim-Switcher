@@ -1,0 +1,24 @@
+# сборка и личные настройки
+AimSwitcher.exe
+AimSwitcher*.exe
+installed.txt
+lang.txt
+config.txt
+*.error.txt
+
+# файлы игры — выкладывать нельзя
+Originals/
+Originals_old/
+Originals.tmp/
+Presets/*/Data/
+Base/
+backup_v1/
+backup_*/
+
+# прицелы пользователя: в репозиторий идут только готовые наборы «1. …» – «9. …»
+Presets/*
+!Presets/[1-9].*/
+Presets/*/Data/
+Presets/*/aim.txt
+Presets/*/built.txt
+Presets/*/build.tmp/
